@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CMA Part 1 | شرح وأسئلة - جوز ولوز</title>
+<meta name="description" content="برنامج دراسة CMA Part 1 من Gleim 2023: كل Study Unit بشرح عربي وإنجليزي وصوت، أسئلة بعد كل جزء، وقفل الجزء اللي بعده لحد ما تجيب 90%.">
+<meta name="theme-color" content="#0f3d2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CMA P1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="hrow">
+    <img class="logo" src="assets/icons/icon-192.png" alt="جوز ولوز">
+    <div class="brand">
+      <b>CMA Part 1</b>
+      <span>شرح وأسئلة · Gleim 2023</span>
+    </div>
+    <div class="hstat"><b id="hPct">0%</b>خلصت</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="view active" id="view-home">
+    <div class="card" id="homeHero">
+      <div class="row between" style="margin-bottom:6px">
+        <h2 style="font-size:17px;margin:0">20 Study Unit · <span id="subCount">80</span> جزء</h2>
+        <span class="badge gold">الجزء الأول</span>
+      </div>
+      <p class="small" id="homeLine">كل جزء: الأستاذ يشرحه بالمصري (والمصطلح الإنجليزي جوه الكلام وبيتظلل معاه)، وبعده أسئلة. لازم تجيب 90% عشان تفتح الجزء اللي بعده.</p>
+      <div class="bar"><i id="homeBar" style="width:0%"></i></div>
+      <p class="tiny" style="margin:10px 0 0">ثبّته على الشاشة من كروم: قائمة المتصفح ← «إضافة إلى الشاشة الرئيسية». بعد أول فتح بيشتغل من غير نت.</p>
+      <div class="row between" style="margin-top:8px">
+        <span class="tiny" id="homeSubs">0 من 80 جزء</span>
+        <button class="btn sm gold" id="btnContinue">كمّل من حيث ما وقفت</button>
+      </div>
+    </div>
+    <div id="unitsList"></div>
+    <p class="tiny" style="text-align:center;margin:14px 0 0">الشرح مبني على كتاب Gleim CMA Part 1 (2023) — ملخصات بصياغة خاصة للدراسة.</p>
+  </section>
+
+  <section class="view" id="view-handout">
+    <button class="btn ghost sm" data-back="unit" style="margin-bottom:12px">→ رجوع للوحدة</button>
+    <div id="handoutBody"></div>
+  </section>
+
+  <section class="view" id="view-unit">
+    <button class="btn ghost sm" data-back="home" style="margin-bottom:12px">→ كل الوحدات</button>
+    <div id="unitHead"></div>
+    <div id="subList"></div>
+  </section>
+
+  <section class="view" id="view-lesson">
+    <div class="row between" style="margin-bottom:10px">
+      <button class="btn ghost sm" data-back="unit">→ رجوع</button>
+      <span class="badge" id="lessonBadge"></span>
+    </div>
+    <div id="lessonHead"></div>
+    <div id="slideBox"></div>
+    <div class="dots" id="dots"></div>
+    <div class="navrow">
+      <button class="btn ghost" id="btnPrev">→ السابق</button>
+      <button class="btn" id="btnPlay" style="flex:0 0 auto;padding:12px 14px">▶ اسمع</button>
+      <button class="btn" id="btnNext">التالي ←</button>
+    </div>
+    <div id="lessonFoot"></div>
+  </section>
+
+  <section class="view" id="view-quiz">
+    <div class="row between" style="margin-bottom:10px">
+      <button class="btn ghost sm" data-back="lesson">→ رجوع للشرح</button>
+      <span class="badge" id="quizBadge"></span>
+    </div>
+    <div id="quizBox"></div>
+  </section>
+
+  <section class="view" id="view-progress">
+    <h2 style="font-size:18px">تقدمي</h2>
+    <div class="card" id="progCard"></div>
+    <div id="progUnits"></div>
+  </section>
+
+  <section class="view" id="view-settings">
+    <h2 style="font-size:18px">الإعدادات</h2>
+    <div class="card">
+      <h3 style="font-size:15px">الصوت والشرح</h3>
+      <p class="small" style="margin-top:0">الأستاذ بيشرح بالمصري، والمصطلح الإنجليزي داخل في نص الكلام وبيتظلل معاه. الصوت متسجل جوه البرنامج نفسه، فبيشتغل على أي موبايل حتى لو مفيش صوت عربي متثبت.</p>
+      <label class="field"><span>سرعة كلام الأستاذ: <b id="rateVal">1.0</b>×</span>
+        <input type="range" id="setRate" min="0.6" max="1.4" step="0.1" value="1" style="width:100%">
+      </label>
+      <div class="switch"><span>إظهار الملخص الإنجليزي تحت الشرح</span><input type="checkbox" id="setShowEn"></div>
+      <p class="tiny" id="voiceNote"></p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:15px">بنك الأسئلة</h3>
+      <p class="small" id="bankInfo">البنك الأساسي.</p>
+      <p class="tiny">ملف الأسئلة الجديد بيركب من غير ما نعيد بناء البرنامج: اختار ملف JSON فيه <span dir="ltr">{"questions":[...]}</span> وكل سؤال فيه <span dir="ltr">s, q, o[], a, w</span> (رقم الإجابة الصحيحة يبدأ من 0).</p>
+      <input type="file" id="bankFile" accept=".json,application/json" style="margin-bottom:8px">
+      <button class="btn ghost sm" id="btnBankReset">رجّع البنك الأساسي</button>
+    </div>
+    <div class="card">
+      <h3 style="font-size:15px">ملف الكتاب (على جهازك فقط)</h3>
+      <p class="small" id="packInfo">ملف الكتاب مش محمّل. البرنامج شغال بشرحنا إحنا.</p>
+      <p class="tiny">لو عندك ملف الكتاب، اختار <span dir="ltr">quotes.json</span> بعدها اختار ملفات الصوت اللي معاه. الملفات دي بتتخزن على الموبايل بتاعك بس ومش بتترفع ولا بتتنشر.</p>
+      <button class="btn ghost sm" id="btnPackLoad" style="margin-bottom:8px">حمّل ملف الكتاب</button>
+      <button class="btn ghost sm" id="btnPackClear">امسح ملف الكتاب</button>
+    </div>
+    <div class="card">
+      <h3 style="font-size:15px">خيارات</h3>
+      <div class="switch"><span>وضع المراجعة: فتح كل الأجزاء للقراءة (من غير احتساب النجاح)</span><input type="checkbox" id="setReview"></div>
+      <div class="switch"><span>مسح كل التقدم</span><button class="btn ghost sm" id="btnReset">مسح</button></div>
+    </div>
+    <p class="tiny">البرنامج بيشتغل من غير نت بعد أول فتح، والتقدم محفوظ على الجهاز ده بس.</p>
+  </section>
+
+</main>
+
+<div id="soundHint" class="hide">🔈 دوس على أي مكان في الشاشة عشان صوت الأستاذ يشتغل</div>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-view="home" aria-selected="true"><i>▦</i>الوحدات</button>
+  <button role="tab" data-view="progress" aria-selected="false"><i>◎</i>تقدمي</button>
+  <button role="tab" data-view="settings" aria-selected="false"><i>⚙</i>الإعدادات</button>
+</nav>
+
+<script src="assets/js/data-content.js"></script>
+<script src="assets/js/data-questions.js"></script>
+<script src="assets/js/data-handouts.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
